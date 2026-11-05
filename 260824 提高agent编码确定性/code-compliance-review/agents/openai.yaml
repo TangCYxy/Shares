@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Compliance Review"
+  short_description: "Review code changes or target paths against configured local rules and skills."
+  default_prompt: "Review current code implementation changes or specified target paths against configured rule sources and write evidence."

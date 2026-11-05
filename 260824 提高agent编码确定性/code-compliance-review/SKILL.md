@@ -2,7 +2,6 @@
 name: code-compliance-review
 description: 按本地配置的 Markdown 规范文件、默认 skills，以及本次项目代码改动涉及的额外 skills，对当前 git 有效生产代码实现变更进行编码规范审查，不约束单测代码实现。适用于编码完成后、completion gate 前，或外部编排服务需要获得确定性的 Java/DB/Redis/Web3/SDK、代码风格、语言无关生产代码规范遵守证据时使用；调用时应把本次改动实际涉及的专项 skill 名字作为第二参数传入。
 ---
-
 # Code Compliance Review
 
 ## 使用方式
@@ -15,16 +14,16 @@ python3 scripts/code_compliance_review.py <repo_root> [extra_skill_names_csv] [t
 
 `<repo_root>` 必须传仓库绝对路径。第二个参数可选，表示本次项目代码改动实际涉及、且需要额外遵守的专项 skill 名字列表，使用英文逗号分隔；这里传的是 skill 名字，不是文件路径。
 
-第二参数由外部调度服务根据本次改动内容决定。例如本次版本改动涉及 FSM，就传入 `sdk-wanel-fsm-java`；涉及 Safe + gas relay 提交，就传入 `java-safe-gas-relay-tx-submission,wanel-gas-relay-client-integration`。
+第二参数由外部调度服务根据本次改动内容决定。例如本次版本改动涉及 FSM，就传入 `sdk-xxx-fsm-java`。
 
 第三参数可选，表示除了当前 git 变更外，还要额外审查的代码目录或文件路径列表，使用英文逗号分隔；这里传的是仓库相对路径，不是绝对路径。该参数适用于代码已经提交、当前 git 变更很少，但仍需要对某些模块或目录下的功能代码做规范审查的场景。
 
 示例：
 
 ```bash
-python3 scripts/code_compliance_review.py /home/tc/wanel-common
-python3 scripts/code_compliance_review.py /home/tc/wanel-common java-jpa-db-service-design,sdk-wanel-fsm-java
-python3 scripts/code_compliance_review.py /home/tc/wanel-common "" "wanel-components/wanel-cross-chain-payment-server,wanel-components/wanel-observer-server"
+python3 scripts/code_compliance_review.py /home/tc/xxx-common
+python3 scripts/code_compliance_review.py /home/tc/xxx-common java-jpa-db-service-design,sdk-xxx-fsm-java
+python3 scripts/code_compliance_review.py /home/tc/xxx-common "" "xxx-components/xxx-observer-server"
 ```
 
 ## 执行行为

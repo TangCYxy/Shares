@@ -11,7 +11,10 @@ default_md_files = [
 skills_root = ".codex/skills"
 
 default_skills = [
-  "java-access-service-design"
+  "java-access-service-design",
+  "java-jpa-db-service-design",
+  "java-redis-repository-design",
+  "java-web3j-provider-access-boundary"
 ]
 
 evidence_dir = "review_evidences"
@@ -22,7 +25,9 @@ ignored_paths = [
   "docs/",
   "references/",
   "openspec/",
-  "review_evidences/"
+  "scripts/",
+  "review_evidences/",
+  ".dockerignore"
 ]
 
 max_diff_chars = 120000

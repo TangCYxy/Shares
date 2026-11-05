@@ -17,7 +17,7 @@
 ---
 
 # 一句话概述
-- 由于AllBridge团队对于Circle官方的CCTP机制认知不足，以及架构设计上的缺陷，最终导致黑客可以直接伪造withdraw credit截留其他用户跨链到AllBridge的Router合约上的USDC。
+- 由于AllBridge团队对于Circle官方的CCTP机制认知不足（错误的把消息派发成功当成了USDC mint成功），以及架构设计上的缺陷，最终导致黑客可以直接伪造withdraw credit截留其他用户跨链到AllBridge的Router合约上的USDC。
 
 # 基础知识储备：CCTP -> All Bridge Updates -> Attackers logic
 - 先理解cctp是怎么工作的，然后才能理解all bridge 做了哪些改动，最后才能理解黑客做的改动为什么能生效
